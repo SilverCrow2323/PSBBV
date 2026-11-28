@@ -33,3 +33,8 @@ Keep the default branch at foundation status until native shell PRs are reviewed
 - Verified [Core federated node-map workflow #46124522780](https://github.com/SilverCrow2323/PSBBV/actions/runs/46124522780) on `25c217b`.
 - The workflow validated the Core's federated node map and its documented ownership boundaries.
 - Remaining integration gate: build Core with Media, Games, Applications, Network, Downloads and System together, then exercise registration, focus transfer, lifecycle and failure handling on Vita hardware.
+
+## Release readiness verification — 2026-11-28
+
+- Workflow evidence: https://github.com/SilverCrow2323/PSBBV/actions/runs/46179965984.
+- The federated `node-map` job passed on `b6e4d9e`. This verifies Core's node ownership map only. Combined Core + Media/Games/Applications/Network/Downloads/System build, runtime registration/focus/lifecycle and physical Vita validation remain open.
