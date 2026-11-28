@@ -27,3 +27,9 @@ Core remains navigable offline; every node has one owner and a versioned contrac
 
 ## Release target
 Keep the default branch at foundation status until native shell PRs are reviewed, merged and followed by a VitaSDK build plus physical Vita qualification.
+
+## Evening integration evidence — 2026-11-28
+
+- Verified [Core federated node-map workflow #46124522780](https://github.com/SilverCrow2323/PSBBV/actions/runs/46124522780) on `25c217b`.
+- The workflow validated the Core's federated node map and its documented ownership boundaries.
+- Remaining integration gate: build Core with Media, Games, Applications, Network, Downloads and System together, then exercise registration, focus transfer, lifecycle and failure handling on Vita hardware.
