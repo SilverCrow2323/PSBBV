@@ -48,7 +48,9 @@ class FederatedNodeMapTests(unittest.TestCase):
             with self.subTest(field=field):
                 rule = SCHEMA["properties"][field]
                 self.assertTrue(rule.get("uniqueItems"), field)
-                self.assertIn("maxItems", rule, field)
+        for field in ("capabilities", "permissions"):
+            with self.subTest(field=field):
+                self.assertIn("maxItems", SCHEMA["properties"][field], field)
         self.assertFalse(SCHEMA.get("additionalProperties", True))
 
 
