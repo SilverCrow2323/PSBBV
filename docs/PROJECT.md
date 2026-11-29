@@ -36,3 +36,8 @@ Treat metadata as untrusted, validate paths, bound reads and allocations, keep o
 
 ## Verified baseline
 The default branch currently provides the product definition and federated repository map. Native shell and node implementation work is present in separate open PRs and is not treated as merged until it lands. Physical Vita validation is not claimed.
+
+
+## Node contract versioning
+
+The authoritative node manifest schema and Core API/lifecycle contract live in [NODE-CONTRACT.md](NODE-CONTRACT.md) and [the pinned JSON Schema](../schemas/psbbv-node-manifest.schema.json). `manifestVersion` tracks manifest shape, `apiVersion` tracks Core-to-node compatibility, and `version` tracks each node implementation. These values must remain separate. Capability repositories keep identical schema copies so their validation remains offline and reproducible.
