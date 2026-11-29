@@ -36,7 +36,7 @@ class FederatedNodeMapTests(unittest.TestCase):
         self.assertIn("apiVersion", CONTRACT)
         self.assertIn("implementation release", CONTRACT)
         self.assertEqual(SCHEMA["properties"]["manifestVersion"]["const"], 1)
-        self.assertIn(r"\.", SCHEMA["properties"]["apiVersion"]["pattern"])
+        self.assertIn(chr(92) + ".", SCHEMA["properties"]["apiVersion"]["pattern"])
 
     def test_core_disclaimer_is_present(self):
         self.assertRegex(README.lower(), re.compile(r"not affiliated.*sony|not.*endorsed.*sony", re.S))
