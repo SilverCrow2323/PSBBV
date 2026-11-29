@@ -43,5 +43,14 @@ class FederatedNodeMapTests(unittest.TestCase):
         self.assertIn("does not mean its feature is already wired", README)
 
 
+    def test_node_contract_arrays_are_unique_and_bounded(self):
+        for field in ("platforms", "capabilities", "permissions"):
+            with self.subTest(field=field):
+                rule = SCHEMA["properties"][field]
+                self.assertTrue(rule.get("uniqueItems"), field)
+                self.assertIn("maxItems", rule, field)
+        self.assertFalse(SCHEMA.get("additionalProperties", True))
+
+
 if __name__ == "__main__":
     unittest.main()
