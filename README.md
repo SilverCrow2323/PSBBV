@@ -38,6 +38,8 @@ PSBBV is split into a small native Core and independently versioned capability n
 | Downloads | [PSBBV-Downloads](https://github.com/SilverCrow2323/PSBBV-Downloads) | Download queue, staging and integrity boundaries |
 | System | [PSBBV-System](https://github.com/SilverCrow2323/PSBBV-System) | Device/system information and safe system actions |
 
+The shared node contract is versioned in [Node Manifest and API Contract v1](docs/NODE-CONTRACT.md); the authoritative manifest schema is [schemas/psbbv-node-manifest.schema.json](schemas/psbbv-node-manifest.schema.json). Each capability repository pins an identical copy for offline validation.
+
 ### Integration rules
 
 - Core owns navigation, lifecycle and presentation; nodes own domain logic and expose versioned manifests/contracts.
