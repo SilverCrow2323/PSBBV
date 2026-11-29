@@ -51,3 +51,8 @@ Network and Downloads nodes must distinguish transport completion from verified 
 ## Current pinned copies
 
 At the 2026-11-29 audit, all six node repositories had byte-identical copies of the manifest schema (Git blob SHA-1 `624f8a3e5d5363be480489a955157b7b11900fda`). Keep that invariant during future schema changes and update all six copies in the same reviewed integration cycle.
+
+
+## Manifest collection constraints
+
+The Core schema treats the platforms, capabilities and permissions arrays as sets: each must have unique entries and a bounded item count. Node validators should include negative fixtures for duplicate entries so the contract remains enforced even when a node carries a pinned schema copy. A schema-valid manifest still does not prove that the declared capability is implemented or available on a physical Vita.
