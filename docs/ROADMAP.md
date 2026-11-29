@@ -4,7 +4,7 @@
 - [x] Define Core ownership and separate the six capability-node repositories.
 - [x] Establish native Vita, offline-first and honest-feature principles.
 - [x] Add an automated check for the federated node map in the README.
-- [ ] Stabilize the versioned Node API and shared manifest schema.
+- [x] Define the v1 node manifest schema and Core lifecycle/API contract; runtime adapter integration remains a later gate.
 
 ## M1 — Native shell
 - [ ] Land the native application entry point, renderer and input loop after review.
@@ -38,3 +38,10 @@ Keep the default branch at foundation status until native shell PRs are reviewed
 
 - Workflow evidence: https://github.com/SilverCrow2323/PSBBV/actions/runs/46179965984.
 - The federated `node-map` job passed on `b6e4d9e`. This verifies Core's node ownership map only. Combined Core + Media/Games/Applications/Network/Downloads/System build, runtime registration/focus/lifecycle and physical Vita validation remain open.
+
+
+## Node contract v1 — 2026-11-29
+
+- Published [the authoritative manifest schema](../schemas/psbbv-node-manifest.schema.json) and [Core-to-node API/lifecycle contract](NODE-CONTRACT.md).
+- Separated manifest shape version, Core API version and node implementation version.
+- Audited the six capability repositories: their pinned schema copies are byte-identical (blob SHA-1 `624f8a3e5d5363be480489a955157b7b11900fda`). Their own CI remains responsible for manifest validation; Core runtime registration and physical Vita integration are still open.
