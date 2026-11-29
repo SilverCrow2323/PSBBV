@@ -1,4 +1,5 @@
 """Validate that the PSBBV Core README keeps the federated node map complete."""
+import json
 from pathlib import Path
 import re
 import unittest
