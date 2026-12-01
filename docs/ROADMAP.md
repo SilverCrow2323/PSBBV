@@ -52,3 +52,10 @@ Keep the default branch at foundation status until native shell PRs are reviewed
 - [x] Enforce a least-privilege permission allowlist per node category, including the single reviewed Media-to-Network capability exception.
 - [x] Add Core regression coverage and publish the matrix in NODE-CONTRACT.md.
 - [ ] Synchronize all six pinned node schema copies and run each node's own manifest workflow before Core runtime integration.
+
+
+## 2026-12-01 — federated schema snapshot lock
+
+- [x] Pin the local manifest schema to the shared Core Git blob 847b0c44fb8a36c7f6d7f35db7d0e6d92de5477f.
+- [x] Add a host regression that fails if this repository's schema copy drifts from the coordinated snapshot.
+- [ ] Update Core and all six nodes together for any future schema revision; keep manifest, API and implementation versions distinct.
