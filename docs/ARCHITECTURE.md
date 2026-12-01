@@ -38,3 +38,8 @@ A node being listed in the product map does not mean its feature is implemented 
 - Unimplemented channels are explicitly labelled as placeholders.
 - The initial shell is offline-capable and does not issue network requests.
 - The application does not modify system settings or installed content.
+
+
+## 2026-12-01 — navigation state recovery
+
+The native channel navigator now normalizes an out-of-range persisted selection to the first channel before applying a movement input. An open channel still locks background selection changes. Host tests cover recovery from a corrupted index; this validates the platform-independent navigation model only, not Vita rendering or focus behavior.
