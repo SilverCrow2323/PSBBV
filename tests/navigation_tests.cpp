@@ -29,6 +29,8 @@ int main() {
     NavigationState invalid{};
     invalid.selected = 999;
     assert(std::strcmp(selectedChannel(invalid).title, "Games") == 0);
+    moveSelection(invalid, 1);
+    assert(invalid.selected == 1);
     openSelected(invalid);
     assert(invalid.channel_open);
     std::cout << "PSBBV navigation model: all checks passed.\n";
