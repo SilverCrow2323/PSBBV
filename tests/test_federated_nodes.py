@@ -1,4 +1,5 @@
 """Validate that the PSBBV Core README keeps the federated node map complete."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -78,6 +79,13 @@ class FederatedNodeMapTests(unittest.TestCase):
                 pattern = "^(media" + slash + ".|network" + slash + ".source" + slash + ".connect$)"
             self.assertEqual(actual[category], (pattern, permissions))
         self.assertEqual(set(expected_permissions), set(SCHEMA["properties"]["category"]["enum"]))
+
+
+    def test_schema_snapshot_matches_federated_core(self):
+        path = ROOT / "schemas" / "psbbv-node-manifest.schema.json"
+        payload = path.read_bytes()
+        header = f"blob {len(payload)}\\0".encode("ascii")
+        self.assertEqual(hashlib.sha1(header + payload).hexdigest(), "847b0c44fb8a36c7f6d7f35db7d0e6d92de5477f")
 
 if __name__ == "__main__":
     unittest.main()
