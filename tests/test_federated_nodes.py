@@ -54,5 +54,24 @@ class FederatedNodeMapTests(unittest.TestCase):
         self.assertFalse(SCHEMA.get("additionalProperties", True))
 
 
+
+    def test_domain_specific_capability_and_permission_rules_cover_every_node(self):
+        expected = {
+            "games": ("^games\\\\.", {"storage.private", "storage.shared.read"}),
+            "applications": ("^applications\\\\.", {"network.client", "storage.private"}),
+            "media": ("^(media\\\\.|network\\\\.source\\\\.connect$)", {"media.read", "network.client", "storage.private"}),
+            "network": ("^network\\\\.", {"network.client", "storage.private"}),
+            "downloads": ("^downloads\\\\.", {"network.client", "storage.private", "storage.shared.read"}),
+            "system": ("^system\\\\.", {"storage.private", "storage.shared.read"}),
+        }
+        actual = {}
+        for rule in SCHEMA.get("allOf", []):
+            category = rule["if"]["properties"]["category"]["const"]
+            capability_pattern = rule["then"]["properties"]["capabilities"]["items"]["pattern"]
+            permissions = set(rule["then"]["properties"]["permissions"]["items"]["enum"])
+            actual[category] = (capability_pattern, permissions)
+        self.assertEqual(actual, expected)
+        self.assertEqual(set(expected), set(SCHEMA["properties"]["category"]["enum"]))
+
 if __name__ == "__main__":
     unittest.main()
