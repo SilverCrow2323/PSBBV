@@ -45,3 +45,10 @@ Keep the default branch at foundation status until native shell PRs are reviewed
 - Published [the authoritative manifest schema](../schemas/psbbv-node-manifest.schema.json) and [Core-to-node API/lifecycle contract](NODE-CONTRACT.md).
 - Separated manifest shape version, Core API version and node implementation version.
 - Audited the six capability repositories: their pinned schema copies are byte-identical (blob SHA-1 `624f8a3e5d5363be480489a955157b7b11900fda`). Their own CI remains responsible for manifest validation; Core runtime registration and physical Vita integration are still open.
+
+## 2026-12-01 — domain-scoped node security contract
+
+- [x] Add category-specific schema rules for Games, Applications, Media, Network, Downloads and System capability namespaces.
+- [x] Enforce a least-privilege permission allowlist per node category, including the single reviewed Media-to-Network capability exception.
+- [x] Add Core regression coverage and publish the matrix in NODE-CONTRACT.md.
+- [ ] Synchronize all six pinned node schema copies and run each node's own manifest workflow before Core runtime integration.
