@@ -56,3 +56,16 @@ At the 2026-11-29 audit, all six node repositories had byte-identical copies of 
 ## Manifest collection constraints
 
 The Core schema treats the platforms, capabilities and permissions arrays as sets: each must have unique entries and a bounded item count. Node validators should include negative fixtures for duplicate entries so the contract remains enforced even when a node carries a pinned schema copy. A schema-valid manifest still does not prove that the declared capability is implemented or available on a physical Vita.
+
+## Domain capability and permission matrix
+
+| Node category | Capability namespace | Explicit exception | Allowed permissions |
+|---|---|---|---|
+| Games | `games.*` | None | `storage.private`, `storage.shared.read` |
+| Applications | `applications.*` | None | `network.client`, `storage.private` |
+| Media | `media.*` | `network.source.connect` | `media.read`, `network.client`, `storage.private` |
+| Network | `network.*` | None | `network.client`, `storage.private` |
+| Downloads | `downloads.*` | None | `network.client`, `storage.private`, `storage.shared.read` |
+| System | `system.*` | None | `storage.private`, `storage.shared.read` |
+
+The authoritative JSON Schema enforces this matrix with category-specific `if/then` rules. Each node repository also keeps a pinned copy and a host regression test. A declaration remains only a request for a capability; Core must still check implementation readiness and runtime policy before granting it.
