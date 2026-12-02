@@ -67,5 +67,22 @@ class NodeManifestIntegrationTests(unittest.TestCase):
                 self.assertTrue(set(permissions) <= ALLOWED_PERMISSIONS)
 
 
+    def test_nodes_remain_non_executable_until_core_adapter_qualification(self):
+        forbidden_fields = {
+            "command", "entrypoint", "installer", "launchCommand",
+            "shell", "script", "writeRoot",
+        }
+        for category in EXPECTED:
+            with self.subTest(category=category):
+                manifest = load_fixture(category)
+                self.assertEqual(manifest["runtime"]["kind"], "builtin")
+                self.assertEqual(manifest["availability"], "planned")
+                self.assertFalse(forbidden_fields.intersection(manifest))
+                self.assertFalse(
+                    {"system.exec", "storage.write", "device.format"}
+                    .intersection(manifest["permissions"])
+                )
+
+
 if __name__ == "__main__":
     unittest.main()
