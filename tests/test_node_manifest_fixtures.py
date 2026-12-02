@@ -6,12 +6,12 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures" / "nodes"
 EXPECTED = {
-    "games": ("PSBBV-Games", "factory.spdw.psbbv.games", {"storage.private", "storage.shared.read"}),
-    "applications": ("PSBBV-Applications", "factory.spdw.psbbv.applications", {"network.client", "storage.private"}),
-    "media": ("PSBBV-Media", "factory.spdw.psbbv.media", {"media.read", "network.client", "storage.private"}),
-    "network": ("PSBBV-Network", "factory.spdw.psbbv.network", {"network.client", "storage.private"}),
-    "downloads": ("PSBBV-Downloads", "factory.spdw.psbbv.downloads", {"network.client", "storage.private", "storage.shared.read"}),
-    "system": ("PSBBV-System", "factory.spdw.psbbv.system", {"storage.private", "storage.shared.read"}),
+    "games": ("PSBBV Games", "factory.spdw.psbbv.games", {"storage.private", "storage.shared.read"}),
+    "applications": ("PSBBV Applications", "factory.spdw.psbbv.applications", {"network.client", "storage.private"}),
+    "media": ("PSBBV Media", "factory.spdw.psbbv.media", {"media.read", "network.client", "storage.private"}),
+    "network": ("PSBBV Network", "factory.spdw.psbbv.network", {"network.client", "storage.private"}),
+    "downloads": ("PSBBV Downloads", "factory.spdw.psbbv.downloads", {"network.client", "storage.private", "storage.shared.read"}),
+    "system": ("PSBBV System", "factory.spdw.psbbv.system", {"storage.private", "storage.shared.read"}),
 }
 ALLOWED_PERMISSIONS = {
     "media.read", "media.write", "network.client",
